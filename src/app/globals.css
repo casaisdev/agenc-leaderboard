@@ -156,6 +156,65 @@ code {
 /* ---- hero ---- */
 .hero {
   margin-bottom: 36px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+.hero-main {
+  min-width: 0;
+}
+
+/* Chain readout — the instrument block the whole page is derived from. */
+.readout {
+  flex: none;
+  width: 300px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  border: 1px solid var(--hair-2);
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, rgba(255, 174, 59, 0.045), transparent 45%),
+    var(--carbon-2);
+  padding: 14px 16px 12px;
+  position: relative;
+  overflow: hidden;
+}
+.readout::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--signal), transparent 70%);
+  opacity: 0.8;
+}
+.readout-title {
+  color: var(--signal);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 10px;
+  margin-bottom: 10px;
+}
+.readout-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 4px 0;
+  border-top: 1px dashed var(--hair);
+}
+.readout-k {
+  color: var(--ink-faint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+.readout-v {
+  color: var(--ink);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .eyebrow {
   font-family: var(--font-mono);
@@ -271,10 +330,66 @@ h1 {
   display: inline-block;
 }
 
+/* ---- tabs ---- */
+.tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: 24px;
+}
+.tab {
+  all: unset;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  padding: 12px 16px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.12s, border-color 0.12s;
+}
+.tab:hover {
+  color: var(--ink);
+}
+.tab.on {
+  color: var(--signal);
+  border-bottom-color: var(--signal);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+.tab-n {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+  background: var(--panel-2);
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+.tab.on .tab-n {
+  color: var(--signal);
+  border-color: rgba(255, 174, 59, 0.4);
+}
+
+/* static (non-expandable) rows in the Creators / Tasks tables */
+.trow {
+  transition: background 0.1s;
+}
+.trow:hover {
+  background: var(--panel-2);
+}
+
 /* ---- readout tiles (stats) ---- */
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 1px;
   background: var(--hair);
   border: 1px solid var(--hair);
@@ -407,6 +522,9 @@ h1 {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
+.pipeline-title {
+  margin-top: 18px;
+}
 .ov-foot {
   margin-top: 16px;
   font-family: var(--font-mono);
@@ -475,6 +593,7 @@ h1 {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   white-space: nowrap;
+  margin-left: auto;
 }
 
 /* ---- standings table ---- */
@@ -914,6 +1033,170 @@ a.d-v:hover {
   font-weight: 600;
 }
 
+/* ---- network pulse (30d mini bar strips) ---- */
+.pulse {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+.spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px; /* the 2px surface gap between adjacent fills */
+  height: 72px;
+  margin-top: 14px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--hair);
+}
+.spark-slot {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  min-width: 0;
+  cursor: default;
+}
+.spark-slot:hover .spark-bar {
+  background: var(--signal-deep);
+}
+.spark-bar {
+  width: 100%;
+  min-height: 2px;
+  background: var(--signal);
+  border-radius: 2px 2px 0 0;
+}
+.spark-bar.zero {
+  background: var(--hair-2);
+}
+
+/* ---- weight lab (methodology sliders) ---- */
+.wlab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.wgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 26px;
+  margin-top: 14px;
+}
+.wctl {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  grid-template-areas:
+    "k v"
+    "s v";
+  align-items: center;
+  gap: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.wctl-k {
+  grid-area: k;
+  color: var(--ink-dim);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wctl-k em {
+  font-style: normal;
+  color: var(--ink-faint);
+}
+.wctl-v {
+  grid-area: v;
+  color: var(--signal);
+  font-size: 13px;
+  text-align: right;
+}
+.wctl input[type="range"] {
+  grid-area: s;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--hair-2);
+  border-radius: 2px;
+  outline-offset: 4px;
+  cursor: pointer;
+}
+.wctl input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--signal);
+  border: 2px solid var(--carbon);
+  box-shadow: 0 0 0 1px var(--signal);
+}
+.wctl input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--signal);
+  border: 2px solid var(--carbon);
+  box-shadow: 0 0 0 1px var(--signal);
+}
+
+/* ---- audit trail ---- */
+.audit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 18px 0;
+}
+.audit-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--hair);
+  border-radius: 5px;
+  background: var(--carbon-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.audit-k {
+  color: var(--ink-dim);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.audit-v {
+  color: var(--signal);
+  font-size: 14px;
+}
+.audit-foot {
+  word-break: break-all;
+}
+
+/* ---- verified badge / export buttons / copy link ---- */
+.vbadge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--live);
+  border: 1px solid rgba(70, 227, 160, 0.35);
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+.exports {
+  display: flex;
+  gap: 6px;
+}
+.copy-link {
+  justify-self: start;
+}
+
 /* ---- footer ---- */
 .foot {
   margin-top: 32px;
@@ -940,6 +1223,15 @@ a.d-v:hover {
   .overview {
     grid-template-columns: 1fr;
   }
+  .pulse {
+    grid-template-columns: 1fr;
+  }
+  .wgrid {
+    grid-template-columns: 1fr;
+  }
+  .audit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .detail {
     grid-template-columns: 1fr;
   }
@@ -948,6 +1240,13 @@ a.d-v:hover {
     border-top: 1px solid var(--hair);
     padding-left: 0;
     padding-top: 18px;
+  }
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .readout {
+    width: 100%;
   }
   .hero-row {
     flex-direction: column;
